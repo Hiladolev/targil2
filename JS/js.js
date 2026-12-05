@@ -27,6 +27,7 @@ function show_cards(singers_list) {
 //Display all singers on page load
 show_cards(singers);
 
+//adding event listener for all singers button
 const all_singers = document.getElementById("all_singers");
 all_singers.addEventListener("click", () => show_cards(singers));
 
