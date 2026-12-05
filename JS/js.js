@@ -59,3 +59,17 @@ function display_singers_under_30(singers) {
   );
   show_cards(under_30_singers);
 }
+
+//adding event listener for male singers above 30 button
+const above_30_and_male_btn = document.getElementById("above_30_and_male");
+above_30_and_male_btn.addEventListener("click", () =>
+  display_male_singers_above_30(singers),
+);
+//filter and display male singers that are above 30
+function display_male_singers_above_30(singers) {
+  const current_year = new Date().getFullYear();
+  const above_30_singers = singers.filter(
+    (singer) => current_year - singer.year > 30,
+  );
+  display_male_singers(above_30_singers);
+}
