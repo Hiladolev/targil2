@@ -49,14 +49,18 @@ function display_male_singers(singers) {
   show_cards(m_singers);
 }
 
+function calc_age(birthYear) {
+  const current_year = new Date().getFullYear();
+  return current_year - birthYear;
+}
+
 //adding event listener for singers under 30 button
 const under_30_btn = document.getElementById("under_30");
 under_30_btn.addEventListener("click", () => display_singers_under_30(singers));
 //filter and display singers under 30 only
 function display_singers_under_30(singers) {
-  const current_year = new Date().getFullYear();
   const under_30_singers = singers.filter(
-    (singer) => current_year - singer.year < 30,
+    (singer) => calc_age(singer.year) < 30,
   );
   show_cards(under_30_singers);
 }
@@ -68,9 +72,8 @@ above_30_and_male_btn.addEventListener("click", () =>
 );
 //filter and display male singers that are above 30
 function display_male_singers_above_30(singers) {
-  const current_year = new Date().getFullYear();
   const above_30_singers = singers.filter(
-    (singer) => current_year - singer.year > 30,
+    (singer) => calc_age(singer.year) > 30,
   );
   display_male_singers(above_30_singers);
 }
@@ -82,9 +85,8 @@ above_28_and_female_btn.addEventListener("click", () =>
 );
 //filter and display female singers that are above 28
 function display_female_singers_above_28(singers) {
-  const current_year = new Date().getFullYear();
   const above_28_singers = singers.filter(
-    (singer) => current_year - singer.year > 28,
+    (singer) => calc_age(singer.year) > 28,
   );
   display_female_singers(above_28_singers);
 }
