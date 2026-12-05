@@ -73,3 +73,17 @@ function display_male_singers_above_30(singers) {
   );
   display_male_singers(above_30_singers);
 }
+
+//adding event listener for female singers above 28 button
+const above_28_and_female_btn = document.getElementById("above_28_and_female");
+above_28_and_female_btn.addEventListener("click", () =>
+  display_female_singers_above_28(singers),
+);
+//filter and display female singers that are above 28
+function display_female_singers_above_28(singers) {
+  const current_year = new Date().getFullYear();
+  const above_28_singers = singers.filter(
+    (singer) => current_year - singer.year > 28,
+  );
+  display_female_singers(above_28_singers);
+}
