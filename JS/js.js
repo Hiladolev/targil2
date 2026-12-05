@@ -10,8 +10,6 @@ function create_card(singer) {
   singer_img.alt = singer.name;
   singer_img.height = 200;
   singer_img.width = 200;
-  /*const gender = document.getElementById("p");
-    gender.textContent = (singer.gender === "famale" ? "זמרת" : "זמר");*/
 
   card.append(singer_name, singer_desc, singer_img);
 
@@ -26,4 +24,17 @@ function show_cards(singers_list) {
   });
 }
 
+//Display all singers on page load
 show_cards(singers);
+
+//adding event listener for female singers button
+const f_singers_btn = document.getElementById("female_singers");
+f_singers_btn.addEventListener("click", () => get_female_singers(singers));
+//filter and display female singers only
+function get_female_singers(singers) {
+  const f_singers = singers.filter((singer) => singer.gender == "female");
+  show_cards(f_singers);
+}
+/*
+const gender = document.getElementById("p");
+    gender.textContent = (singer.gender === "famale" ? "זמרת" : "זמר");*/
