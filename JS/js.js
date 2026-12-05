@@ -27,14 +27,23 @@ function show_cards(singers_list) {
 //Display all singers on page load
 show_cards(singers);
 
+const all_singers = document.getElementById("all_singers");
+all_singers.addEventListener("click", () => show_cards(singers));
+
 //adding event listener for female singers button
 const f_singers_btn = document.getElementById("female_singers");
-f_singers_btn.addEventListener("click", () => get_female_singers(singers));
+f_singers_btn.addEventListener("click", () => display_female_singers(singers));
 //filter and display female singers only
-function get_female_singers(singers) {
+function display_female_singers(singers) {
   const f_singers = singers.filter((singer) => singer.gender == "female");
   show_cards(f_singers);
 }
-/*
-const gender = document.getElementById("p");
-    gender.textContent = (singer.gender === "famale" ? "זמרת" : "זמר");*/
+
+//adding event listener for male singers button
+const m_singers_btn = document.getElementById("male_singers");
+m_singers_btn.addEventListener("click", () => display_male_singers(singers));
+//filter and display male singers only
+function display_male_singers(singers) {
+  const m_singers = singers.filter((singer) => singer.gender == "male");
+  show_cards(m_singers);
+}
