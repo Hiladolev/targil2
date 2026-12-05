@@ -1,91 +1,353 @@
+/* =========================
+   GENERAL STYLING
+========================= */
+
 * {
   box-sizing: border-box;
-  margin: 0px;
+  margin: 0;
 }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #171126, #261637, #351d45);
+  color: #fdf2f8;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* =========================
+   HEADINGS
+========================= */
 
 h1,
 h4 {
-  color: rgb(255, 0, 0);
   text-align: center;
+  margin: 25px 0;
 }
 
+h1 {
+  color: #f9a8d4;
+  font-size: 2.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 20px rgba(236, 72, 153, 0.25);
+}
+
+h4 {
+  color: #ddd6fe;
+  font-size: 1.2rem;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
 button {
-  margin: auto;
-  margin-bottom: 5px;
+  display: inline-block;
+  margin: 6px;
+  padding: 12px 24px;
+
+  background: linear-gradient(135deg, #ec4899, #a855f7);
+  color: white;
+
+  border: none;
+  border-radius: 30px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.2);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
 }
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(236, 72, 153, 0.4);
+  background: linear-gradient(135deg, #f472b6, #c084fc);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible {
+  outline: 3px solid #fbcfe8;
+  outline-offset: 3px;
+}
+
+/* =========================
+   TABLES
+========================= */
+
 table {
-  margin: auto;
+  margin: 25px auto;
+  width: 90%;
+  border-collapse: collapse;
+  background-color: #30213f;
+  border-radius: 14px;
+  overflow: hidden;
 }
+
 td,
 th {
   width: 12%;
-  border: solid black 0.5px;
+  border: 1px solid #644575;
+  padding: 12px;
+  text-align: center;
 }
 
-#p1 {
-  color: rgb(0, 38, 255);
-  text-align: right;
+th {
+  background: linear-gradient(135deg, #be185d, #7e22ce);
+  color: white;
 }
+
+td {
+  color: #f5e8ff;
+}
+
+tr:hover {
+  background-color: #473052;
+}
+
+/* =========================
+   PARAGRAPH
+========================= */
+
+#p1 {
+  color: #f9a8d4;
+  text-align: right;
+  padding: 15px;
+}
+
+/* =========================
+   FLEX CONTAINER
+========================= */
+
 .fcontainer {
   display: flex;
   justify-content: space-around;
+  gap: 20px;
+  padding: 20px;
 }
+
 .fbox {
   width: 20%;
   margin: 2px;
-  border: 1px blue solid;
+  padding: 20px;
+
+  background: #30213f;
+  border: 1px solid #a855f7;
+  border-radius: 16px;
+
   text-align: center;
+
+  transition: transform 0.25s ease;
 }
+
+.fbox:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================
+   GRID LAYOUT
+========================= */
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  padding: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  align-items: start;
 }
+
+/* =========================
+   SINGER CARDS
+========================= */
 
 .gbox {
-  border: 1px red solid;
+  min-width: 0;
+  background: linear-gradient(160deg, #372343, #291c39);
+
+  border: 1px solid #704a81;
+  border-radius: 22px;
+
+  padding: 22px;
   text-align: center;
+
+  overflow: hidden;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.menu {
-  background-color: #172d50;
-  padding: 20px;
+.gbox:hover {
+  transform: translateY(-7px);
+  border-color: #f472b6;
+  box-shadow: 0 14px 32px rgba(236, 72, 153, 0.18);
 }
+
+/* Singer name */
+
+.gbox h2 {
+  color: #f9a8d4;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Singer description */
+
+.gbox p {
+  color: #e9d5ef;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+
+  height: 200px;
+  overflow-y: auto;
+  padding: 5px 10px;
+  text-align: right;
+  direction: rtl;
+}
+
+/* Singer image */
+
+.gbox img {
+  display: block;
+  width: 100%;
+  height: 240px;
+
+  object-fit: contain;
+
+  border-radius: 14px;
+  background-color: #21182f;
+  padding: 8px;
+  margin-top: 12px;
+}
+
+/* =========================
+   NAVIGATION MENU
+========================= */
+
+.menu {
+  background: rgba(29, 17, 44, 0.95);
+  padding: 20px;
+
+  border-bottom: 1px solid #704a81;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
 .menu ul {
   display: flex;
-  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 30px;
+
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
 .menu a {
-  color: white;
+  color: #f5d0fe;
   text-decoration: none;
+
+  font-weight: 600;
+
+  transition: color 0.2s ease;
 }
+
+.menu a:hover {
+  color: #f472b6;
+}
+
+/* =========================
+   FILTER BUTTONS
+========================= */
+
+#filter_buttons {
+  text-align: center;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+/* =========================
+   RESPONSIVE - TABLETS
+========================= */
 
 @media (max-width: 1200px) {
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .fbox {
+    width: 23%;
   }
 }
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
 
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
+    padding: 15px;
   }
 
   .fcontainer {
     flex-direction: column;
   }
+
   .fbox {
     width: 100%;
   }
-  img {
-    display: none;
-  }
-}
 
-#filter_buttons {
-  text-align: center;
+  h1 {
+    font-size: 2rem;
+  }
+
+  .menu ul {
+    gap: 15px;
+  }
+
+  button {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .gbox {
+    padding: 18px;
+  }
+
+  .gbox img {
+    height: 220px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  td,
+  th {
+    padding: 8px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
 }
