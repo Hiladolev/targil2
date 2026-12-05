@@ -47,3 +47,15 @@ function display_male_singers(singers) {
   const m_singers = singers.filter((singer) => singer.gender == "male");
   show_cards(m_singers);
 }
+
+//adding event listener for singers under 30 button
+const under_30_btn = document.getElementById("under_30");
+under_30_btn.addEventListener("click", () => display_singers_under_30(singers));
+//filter and display singers under 30 only
+function display_singers_under_30(singers) {
+  const current_year = new Date().getFullYear();
+  const under_30_singers = singers.filter(
+    (singer) => current_year - singer.year < 30,
+  );
+  show_cards(under_30_singers);
+}
